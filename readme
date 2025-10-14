@@ -1,0 +1,75 @@
+# Ecom cards using async function
+
+This project is focused on exploring asynchronous programming concepts in Python. It contains exercises, examples, and explanations to help you understand how to write efficient, non-blocking code using Python's `asyncio` library and related tools.
+
+## Table of Contents
+
+- [Overview](#overview)
+- [Prerequisites](#prerequisites)
+- [Project Structure](#project-structure)
+- [Setup Instructions](#setup-instructions)
+- [Usage](#usage)
+- [Key Concepts Covered](#key-concepts-covered)
+- [References](#references)
+
+## Overview
+
+Asynchronous programming allows you to write code that can handle multiple tasks at once without waiting for each task to finish before starting the next. This is especially useful for I/O-bound operations such as network requests, file operations, and user interactions.
+
+## Prerequisites
+
+- Python 3.7 or higher
+- Basic understanding of Python syntax
+- Familiarity with functions and classes
+
+## About the API
+
+This project includes examples of asynchronous API calls using Python's `asyncio` and `aiohttp` libraries. The API interactions demonstrate how to fetch e-commerce product data efficiently without blocking the main thread. You will learn how to:
+
+- Make concurrent HTTP requests to retrieve product information.
+- Parse and process JSON responses asynchronously.
+- Handle errors and timeouts gracefully in async API calls.
+
+These examples are designed to help you build scalable applications that interact with external services in real-world e-commerce scenarios.
+
+### Example API Workflow
+
+1. **Product Listing Fetch**: Retrieve a list of products from a mock e-commerce API endpoint using async functions.
+2. **Product Details Fetch**: For each product, make additional asynchronous requests to get detailed information such as price, availability, and reviews.
+3. **Error Handling**: Implement robust error handling for failed requests, including retries and timeout management.
+4. **Data Aggregation**: Combine results from multiple API calls into a single, structured response for further processing or display.
+
+### Technologies Used
+
+- **asyncio**: Core Python library for asynchronous programming.
+- **aiohttp**: HTTP client/server for asyncio, used for making non-blocking API requests.
+- **JSON**: Standard format for API responses, parsed asynchronously.
+
+### Sample Code Snippet
+
+```python
+import asyncio
+import aiohttp
+
+async def fetch_product(session, url):
+    async with session.get(url) as response:
+        return await response.json()
+
+async def main():
+    product_urls = [
+        "https://api.example.com/products/1",
+        "https://api.example.com/products/2",
+    ]
+    async with aiohttp.ClientSession() as session:
+        tasks = [fetch_product(session, url) for url in product_urls]
+        products = await asyncio.gather(*tasks)
+        print(products)
+
+asyncio.run(main())
+```
+
+### Real-World Applications
+
+- Building e-commerce dashboards that display live product data.
+- Integrating with third-party APIs for inventory management.
+- Creating scalable microservices for product search and recommendations.
