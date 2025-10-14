@@ -46,8 +46,6 @@ async function ele() {
   try {
     const res = await fetch("https://fakestoreapi.com/products");
     const data = await res.json();
-
-    // add flex layout once
     division.classList.add("flex", "flex-wrap", "gap-10", "justify-center", "p-10");
 
     for (let i = 0; i < data.length; i++) {
